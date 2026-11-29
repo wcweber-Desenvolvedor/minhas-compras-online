@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b57">
+<title>Minhas Compras Online - V4.2.7</title>
+<style>
+:root{--navy:#173b57;--blue:#28658a;--bg:#f3f6f8;--card:#fff;--text:#20313d;--muted:#627582;--line:#dce5ea;--green:#217653;--amber:#946200;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#173b57,#28658a);color:#fff;padding:24px max(18px,calc((100% - 1240px)/2))}
+header h1{margin:0 0 4px;font-size:clamp(1.45rem,3vw,2rem)}header p{margin:0;color:#e2edf4}
+main{max-width:1240px;margin:22px auto;padding:0 16px 40px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.metric,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #19354a0a}
+.metric .label{color:var(--muted);font-size:.86rem}.metric strong{display:block;font-size:1.4rem;margin-top:5px}
+h2{font-size:1.12rem;margin:0 0 14px}.panel{margin-bottom:18px}.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.field{display:flex;flex-direction:column;gap:5px}.wide{grid-column:1/-1}label{font-size:.87rem;font-weight:650;color:#344c5a}
+input,select,textarea{font:inherit;color:var(--text);background:#fff;border:1px solid #cbd8df;border-radius:8px;padding:10px 11px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #7eb8da;outline-offset:1px}textarea{min-height:80px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button,.filelabel{border:0;border-radius:9px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer;background:var(--navy);color:#fff}button:hover,.filelabel:hover{filter:brightness(1.08)}button.secondary{background:#e7eef2;color:#243f50}button.danger{background:#fff0ef;color:#a21b13;border:1px solid #f2c4c0}button.small{padding:6px 9px;font-size:.82rem}
+.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr auto auto;gap:9px;margin-bottom:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:1000px;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#edf3f6;color:#344c5a;font-size:.83rem;white-space:nowrap}tbody tr:last-child td{border-bottom:0}td{font-size:.9rem}.muted{color:var(--muted);font-size:.82rem}.status{display:inline-block;padding:4px 8px;border-radius:999px;font-size:.78rem;font-weight:700;background:#edf1f4;color:#425563}.status.ok{background:#e4f4eb;color:#17643f}.status.warn{background:#fff2d5;color:#805800}.status.bad{background:#fee9e7;color:#a21b13}
+.alerts{display:grid;gap:8px}.alert{padding:10px 12px;border-radius:9px;background:#fff2d5;border:1px solid #f0d48e;color:#664b00}.alert.bad{background:#fee9e7;border-color:#f2c4c0;color:#912018}.alert.good{background:#e4f4eb;border-color:#b9e2ca;color:#17643f}
+.empty{text-align:center;padding:26px;color:var(--muted)}.note{font-size:.83rem;color:var(--muted);margin-top:10px}.hidden{display:none!important}.filelabel{display:inline-flex;align-items:center;background:#e7eef2;color:#243f50}
+footer{max-width:1240px;margin:0 auto;padding:0 16px 28px;color:var(--muted);font-size:.82rem}
+@media(max-width:800px){.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}}
+@media(max-width:520px){header{padding:20px 16px}main{margin-top:14px;padding:0 10px 28px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.summary{gap:8px}.metric{padding:12px}.metric strong{font-size:1.15rem}.panel{padding:13px}.toolbar{grid-template-columns:1fr 1fr}.actions button{flex:1}}
+.list-toggle{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted);font-size:.88rem;font-weight:600}.list-toggle input{width:auto;margin:0}
+.lookup-results{display:grid;gap:10px;margin-top:12px}.lookup-result{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fbfdfe}.lookup-result h3{font-size:.98rem;margin:0 0 6px}.lookup-meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:.82rem;margin-bottom:8px}.lookup-notes{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f7;border-radius:8px;padding:10px;font-size:.9rem}.cloudpanel{border:1px solid #b9d3e2;background:#f8fbfd}.cloudgrid{display:grid;grid-template-columns:2fr 1fr auto auto;gap:10px;align-items:end}.cloudstatus{font-size:.88rem;color:var(--muted);margin-top:8px}.cloudstatus.ok{color:var(--green)}.cloudstatus.bad{color:var(--red)}@media(max-width:700px){.cloudgrid{grid-template-columns:1fr 1fr}.cloudgrid .field:first-child{grid-column:1/-1}.cloudgrid button{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛒 Minhas Compras Online</h1>
+  <p>Organize seus pedidos, acompanhe entregas e proteja seus prazos de devolução.</p>
+</header>
+<main>
+  <section class="panel cloudpanel" id="cloudPanel">
+    <h2>☁️ Sincronização entre dispositivos</h2>
+    <div id="authArea">
+      <p class="note">Entre com a conta já cadastrada no Supabase para sincronizar suas compras entre computador e smartphone. Seus dados locais permanecem neste navegador.</p>
+      <div class="cloudgrid">
+        <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="username" placeholder="Seu e-mail cadastrado"></div>
+        <div class="field"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Senha da conta"></div>
+        <button type="button" id="loginBtn">Entrar</button>
+        <button type="button" class="secondary" id="logoutBtn" hidden>Sair</button>
+      </div>
+    </div>
+    <div id="signedArea" class="hidden">
+      <div class="actions" style="margin-top:8px"><button type="button" id="syncBtn">Sincronizar agora</button><button type="button" class="secondary" id="signoutBtn">Sair da conta</button></div>
+    </div>
+    <div id="cloudStatus" class="cloudstatus" role="status">Sincronização protegida: restaure o backup do desktop antes de sincronizar.</div>
+  </section>
+  <section class="summary" aria-label="Resumo das compras">
+    <div class="metric"><span class="label">Compras registradas</span><strong id="mCount">0</strong></div>
+    <div class="metric"><span class="label">Valor total (produto + frete)</span><strong id="mTotal">R$ 0,00</strong></div>
+    <div class="metric"><span class="label">Aguardando entrega</span><strong id="mPending">0</strong></div>
+    <div class="metric"><span class="label">Alertas ativos</span><strong id="mAlerts">0</strong></div>
+  </section>
+
+  <section class="panel">
+    <h2 id="formTitle">Cadastrar compra</h2>
+    <form id="purchaseForm">
+      <input type="hidden" id="editId">
+      <div class="formgrid">
+        <div class="field"><label for="store">Loja / fornecedor / produtor *</label><input id="store" required maxlength="160" placeholder="Nome da loja ou fornecedor"></div>
+        <div class="field"><label for="order">Número do pedido</label><input id="order" maxlength="100" placeholder="Número do pedido"></div>
+        <div class="field"><label for="product">Item / produto *</label><input id="product" required maxlength="200" placeholder="Descrição do produto"></div>
+        <div class="field"><label for="purchaseDate">Data da compra</label><input id="purchaseDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-AAAA" autocomplete="off"></div>
+        <div class="field"><label for="price">Valor do produto (R$)</label><input id="price" type="number" min="0" step="0.01" placeholder="0,00"></div>
+        <div class="field"><label for="shipping">Valor do frete (R$)</label><input id="shipping" type="number" min="0" step="0.01" placeholder="0,00"></div>
+        <div class="field"><label for="tax">Valor do imposto (R$) — mercado externo</label><input id="tax" type="number" min="0" step="0.01" placeholder="0,00"></div>
+        <div class="field"><label for="invoice">Número da nota fiscal</label><input id="invoice" maxlength="100" placeholder="Número da NF"></div>
+        <div class="field"><label for="deliveryDue">Data prevista da entrega</label><input id="deliveryDue" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-AAAA" autocomplete="off"></div>
+        <div class="field"><label for="deliveryDate">Data efetiva da entrega</label><input id="deliveryDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-AAAA" autocomplete="off"></div>
+        <div class="field"><label for="returnDue">Prazo limite para devolução</label><input id="returnDue" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-AAAA" autocomplete="off"></div>
+        <div class="field"><label for="status">Status da compra</label><select id="status">
+          <option>Aguardando entrega</option><option>Entregue</option><option>Entrega atrasada</option><option>Devolução solicitada</option><option>Devolvido</option><option>Cancelado</option>
+        </select></div>
+        <div class="field wide"><label for="notes">Observações</label><textarea id="notes" maxlength="3000" placeholder="Rastreamento, garantia, condições do produto e outras anotações..."></textarea></div>
+      </div>
+      <div class="actions">
+        <button type="submit" id="saveBtn">Salvar compra</button>
+        <button type="button" class="secondary hidden" id="cancelEdit">Cancelar edição</button>
+        <button type="reset" class="secondary" id="clearBtn">Limpar campos</button>
+      </div>
+      <p class="note">Preencha todas as datas no padrão DD-MM-AAAA. Com sua conta conectada, as alterações são enviadas automaticamente para os outros dispositivos. Ao restaurar um backup conectado, o aplicativo compara as versões antes de sincronizar. Faça backups periódicos.</p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>🔔 Avisos e prazos</h2>
+    <div id="alerts" class="alerts"><div class="empty">Nenhum alerta no momento.</div></div>
+    <p class="note">Avisos de devolução aparecem com 7, 3 e 1 dia de antecedência e no último dia do prazo. Após o vencimento, o aviso é ocultado; o registro permanece salvo. Atrasos de entrega são identificados quando a data prevista passa e o pedido continua sem entrega registrada.</p>
+  </section>
+
+  <section class="panel" id="notesLookupPanel">
+    <h2>🔎 Consulta de observações</h2>
+    <p class="note">Pesquise pelo número do pedido ou pelo nome do produto para consultar as observações completas, sem deixar esse texto ocupando espaço na lista de compras.</p>
+    <div class="toolbar" style="grid-template-columns:1fr auto">
+      <input id="notesLookup" type="search" placeholder="Número do pedido ou nome do produto" aria-label="Pesquisar observações por pedido ou produto">
+      <button type="button" id="notesLookupBtn">Consultar</button>
+    </div>
+    <div id="notesLookupResults" class="lookup-results" aria-live="polite"><div class="empty">Informe um número de pedido ou nome de produto para consultar.</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>Compras registradas</h2>
+    <div class="toolbar">
+      <input id="search" placeholder="Pesquisar loja, produto ou pedido" aria-label="Pesquisar compras">
+      <select id="filterStatus" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Aguardando entrega</option><option>Entregue</option><option>Entrega atrasada</option><option>Devolução solicitada</option><option>Devolvido</option><option>Cancelado</option></select>
+      <select id="filterReturn" aria-label="Filtrar por prazo"><option value="">Todos os prazos</option><option value="upcoming">Devolução próxima</option><option value="overdue">Prazo vencido</option><option value="late">Entrega atrasada</option></select>
+      <button type="button" class="secondary" id="backupBtn">⬇ Backup</button>
+      <button type="button" class="secondary" id="restoreBtn">⬆ Restaurar</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" class="hidden">
+    </div>
+    <label class="list-toggle"><input type="checkbox" id="showDelivered"> Mostrar compras entregues/concluídas</label>
+    <p class="note">Por padrão, compras com entrega efetivada ficam ocultas nesta lista. Marque a opção acima para consultá-las; os registros permanecem salvos e disponíveis na consulta de observações.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Loja / fornecedor</th><th>Pedido / produto</th><th>Compra</th><th>Valor total</th><th>Entrega prevista / efetiva</th><th>Devolução até</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div id="emptyRows" class="empty">Nenhuma compra cadastrada. Use o formulário acima para adicionar a primeira.</div>
+  </section>
+</main>
+<footer>Versão 4.2.9 • Sincronização com Supabase • Exclusões protegidas por marcador • Backup local disponível.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+const KEY='minhasComprasOnline_v1';
+const SUPABASE_URL='https://oxxzoipbeaskxkkdwaai.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_DQikm1HT0SSRV09XP4JSNw_Lm9pR6tc';
+const RESTORE_LOCAL_KEY='mco_backup_restored_v429';
+let supabaseClient=null, currentUser=null, cloudReady=false, cloudBusy=false, backupRestoredThisSession=localStorage.getItem(RESTORE_LOCAL_KEY)==='1';
+let purchases=[];
+const $=id=>document.getElementById(id);
+const fields=['store','order','product','purchaseDate','price','shipping','tax','invoice','deliveryDue','deliveryDate','returnDue','status','notes'];
+const dateFields=['purchaseDate','deliveryDue','deliveryDate','returnDue'];
+dateFields.forEach(id=>$(id).addEventListener('input',e=>maskDateInput(e.target)));
+
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parseDate=s=>s?new Date(s+'T12:00:00'):null;
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const daysBetween=(a,b)=>Math.round((a-b)/86400000);
+const dateBR=s=>s?String(s).slice(8,10)+'-'+String(s).slice(5,7)+'-'+String(s).slice(0,4):'—';
+const dateToBR=s=>s&&/^\d{4}-\d{2}-\d{2}$/.test(s)?s.slice(8,10)+'-'+s.slice(5,7)+'-'+s.slice(0,4):'';
+function dateToISO(value){
+ const v=String(value||'').trim();if(!v)return '';
+ const m=v.match(/^(\d{2})-(\d{2})-(\d{4})$/);if(!m)return null;
+ const day=Number(m[1]),month=Number(m[2]),year=Number(m[3]);
+ const d=new Date(Date.UTC(year,month-1,day));
+ if(d.getUTCFullYear()!==year||d.getUTCMonth()!==month-1||d.getUTCDate()!==day)return null;
+ return `${m[3]}-${m[2]}-${m[1]}`;
+}
+function maskDateInput(el){
+ const digits=el.value.replace(/\D/g,'').slice(0,8);
+ el.value=digits.length>4?digits.slice(0,2)+'-'+digits.slice(2,4)+'-'+digits.slice(4):digits.length>2?digits.slice(0,2)+'-'+digits.slice(2):digits;
+}
+const total=p=>(Number(p.price)||0)+(Number(p.shipping)||0)+(Number(p.tax)||0);
+const deleted=p=>p.status==='Excluído'||Boolean(p.deletedAt);
+const closed=p=>['Devolvido','Cancelado'].includes(p.status);
+const delivered=p=>Boolean(p.deliveryDate)||['Entregue','Devolução solicitada','Devolvido'].includes(p.status);
+function save(changedId){
+  try {
+    localStorage.setItem(KEY, JSON.stringify(purchases));
+    return true;
+  } catch(e) {
+    const nome = e && e.name ? e.name : 'Erro desconhecido';
+    const detalhe = e && e.message ? e.message : 'O navegador não informou detalhes.';
+    alert('Não foi possível salvar os dados.\n\nTipo do erro: ' + nome + '\nDetalhe: ' + detalhe + '\n\nNenhum dado foi sincronizado com outros dispositivos. Não feche a página antes de anotar a mensagem.');
+    return false;
+  }
+}
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(Array.isArray(d))purchases=d;}}catch(e){purchases=[];}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function returnDays(p){if(!p.returnDue||closed(p)||p.status==='Devolução solicitada')return null;return daysBetween(parseDate(p.returnDue),today());}
+function isLate(p){return Boolean(p.deliveryDue)&&!delivered(p)&&!closed(p)&&parseDate(p.deliveryDue)<today();}
+function statusLabel(p){if(isLate(p))return 'Entrega atrasada';return p.status||'Aguardando entrega';}
+function statusClass(p){const s=statusLabel(p);if(s==='Entregue'||s==='Devolvido')return 'ok';if(s==='Entrega atrasada'||(returnDays(p)!==null&&returnDays(p)<0))return 'bad';if(s==='Aguardando entrega'||s==='Devolução solicitada'||(returnDays(p)!==null&&returnDays(p)<=7))return 'warn';return '';}
+function alertItems(){
+ const out=[];
+ for(const p of purchases){
+  if(deleted(p)||closed(p))continue;
+  if(isLate(p)){const d=Math.abs(daysBetween(parseDate(p.deliveryDue),today()));out.push({type:'bad',text:`Entrega atrasada: “${p.product}” — ${esc(p.store)}. Prevista para ${dateBR(p.deliveryDue)}${d?` (há ${d} dia(s))`:''}.`});}
+  const n=returnDays(p);
+  if(n!==null){
+   if([7,3,1].includes(n))out.push({type:n===1?'bad':'',text:`Prazo de devolução de “${p.product}” em ${n} dia(s) (${dateBR(p.returnDue)}). Loja: ${esc(p.store)}.`});
+   else if(n===0)out.push({type:'bad',text:`Último dia para solicitar devolução de “${p.product}” (${dateBR(p.returnDue)}). Loja: ${esc(p.store)}.`});
+   // Após o término do prazo, o aviso deixa de ser exibido. O registro permanece salvo.
+  }
+ }
+ return out;
+}
+function render(){
+ const active=purchases.filter(p=>!deleted(p)&&!closed(p));
+ $('mCount').textContent=active.length;
+ $('mTotal').textContent=money(active.reduce((s,p)=>s+total(p),0));
+ $('mPending').textContent=active.filter(p=>!delivered(p)).length;
+ const alerts=alertItems();$('mAlerts').textContent=alerts.length;
+ $('alerts').innerHTML=alerts.length?alerts.map(a=>`<div class="alert ${a.type}">${a.text}</div>`).join(''):'<div class="alert good">Nenhum alerta ativo. Seus prazos estão em dia conforme os registros cadastrados.</div>';
+ const q=$('search').value.trim().toLocaleLowerCase('pt-BR'),fs=$('filterStatus').value,fr=$('filterReturn').value;
+ const showDelivered=$('showDelivered').checked;
+ const list=purchases.filter(p=>{
+  if(deleted(p))return false;
+  const deliveryCompleted=Boolean(p.deliveryDate)||['Entregue','Devolvido'].includes(p.status);
+  if(deliveryCompleted&&!showDelivered)return false;
+  const hay=[p.store,p.order,p.product,p.invoice].join(' ').toLocaleLowerCase('pt-BR');
+  if(q&&!hay.includes(q))return false;
+  if(fs&&statusLabel(p)!==fs&&p.status!==fs)return false;
+  if(fr==='upcoming'&&!(returnDays(p)!==null&&returnDays(p)>=0&&returnDays(p)<=7))return false;
+  if(fr==='overdue'&&!(returnDays(p)!==null&&returnDays(p)<0))return false;
+  if(fr==='late'&&!isLate(p))return false;
+  return true;
+ }).sort((a,b)=>(b.purchaseDate||'').localeCompare(a.purchaseDate||''));
+ $('rows').innerHTML=list.map(p=>`<tr>
+ <td><strong>${esc(p.store)}</strong>${p.invoice?`<div class="muted">NF: ${esc(p.invoice)}</div>`:''}</td>
+ <td>${esc(p.order||'—')}<div>${esc(p.product)}</div></td>
+ <td>${dateBR(p.purchaseDate)}</td><td><strong>${money(total(p))}</strong><div class="muted">Produto ${money(p.price)} + frete ${money(p.shipping)} + imposto ${money(p.tax)}</div></td>
+ <td>${dateBR(p.deliveryDue)}<div class="muted">Efetiva: ${dateBR(p.deliveryDate)}</div></td>
+ <td>${dateBR(p.returnDue)}${returnDays(p)!==null?`<div class="muted">${returnDays(p)<0?'Prazo vencido':returnDays(p)===0?'Último dia':`Faltam ${returnDays(p)} dia(s)`}</div>`:''}</td>
+ <td><span class="status ${statusClass(p)}">${esc(statusLabel(p))}</span></td>
+ <td><div class="actions" style="margin:0"><button class="small" data-edit="${esc(p.id)}">Editar</button><button class="small secondary" data-deliver="${esc(p.id)}">Registrar entrega</button><button class="small danger" data-delete="${esc(p.id)}">Excluir</button></div></td></tr>`).join('');
+ $('emptyRows').textContent=purchases.length?'Nenhuma compra corresponde aos filtros atuais. Se houver compras entregues ocultas, marque “Mostrar compras entregues/concluídas”.':'Nenhuma compra cadastrada. Use o formulário acima para adicionar a primeira.';
+ $('emptyRows').classList.toggle('hidden',list.length>0);
+ renderNotesLookup();
+}
+function normalizeLookup(value){return String(value||'').trim().toLocaleLowerCase('pt-BR').normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function renderNotesLookup(){
+ const raw=$('notesLookup').value.trim();
+ const target=$('notesLookupResults');
+ if(!raw){target.innerHTML='<div class="empty">Informe um número de pedido ou nome de produto para consultar.</div>';return;}
+ const q=normalizeLookup(raw);
+ const matches=purchases.filter(p=>!deleted(p)&&(normalizeLookup(p.order).includes(q)||normalizeLookup(p.product).includes(q)));
+ if(!matches.length){target.innerHTML='<div class="empty">Nenhuma compra encontrada com esse número de pedido ou nome de produto.</div>';return;}
+ target.innerHTML=matches.map(p=>`<article class="lookup-result">
+  <h3>${esc(p.product||'Produto não informado')}</h3>
+  <div class="lookup-meta"><span><strong>Pedido:</strong> ${esc(p.order||'Não informado')}</span><span><strong>Loja:</strong> ${esc(p.store||'Não informada')}</span><span><strong>Compra:</strong> ${dateBR(p.purchaseDate)}</span><span><strong>Entrega:</strong> ${dateBR(p.deliveryDate)}</span></div>
+  <div class="lookup-notes">${p.notes?esc(p.notes):'Este pedido não possui observações registradas.'}</div>
+ </article>`).join('');
+}
+$('notesLookupBtn').addEventListener('click',renderNotesLookup);
+$('notesLookup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderNotesLookup();}});
+function resetForm(){ $('purchaseForm').reset();$('editId').value='';$('formTitle').textContent='Cadastrar compra';$('saveBtn').textContent='Salvar compra';$('cancelEdit').classList.add('hidden');}
+$('purchaseForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const oldId=$('editId').value;
+ const p={id:oldId||id()};
+ fields.forEach(k=>p[k]=$(k).value.trim());
+ for(const k of dateFields){const converted=dateToISO(p[k]);if(converted===null){alert('Data inválida no campo '+$(''+k).previousElementSibling.textContent+'. Informe uma data válida no padrão DD-MM-AAAA.');$(k).focus();return;}p[k]=converted;}
+ p.price=Number(p.price)||0;p.shipping=Number(p.shipping)||0;
+ if(p.deliveryDate&&p.status==='Aguardando entrega')p.status='Entregue';
+ if(p.status==='Entregue'&&!p.deliveryDate)p.deliveryDate=new Date().toISOString().slice(0,10);
+ if(oldId){const i=purchases.findIndex(x=>x.id===oldId);if(i>=0)purchases[i]=p;}else purchases.push(p);
+ if(save(p.id)){queueCloudSync(p.id);}resetForm();render();window.scrollTo({top:0,behavior:'smooth'});
+});
+$('cancelEdit').addEventListener('click',resetForm);
+$('clearBtn').addEventListener('click',()=>setTimeout(resetForm,0));
+$('rows').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const p=purchases.find(x=>x.id===b.dataset.edit||x.id===b.dataset.delete||x.id===b.dataset.deliver);if(!p)return;
+ if(b.dataset.edit){
+  fields.forEach(k=>$(k).value=dateFields.includes(k)?dateToBR(p[k]||''):(p[k]??''));$('editId').value=p.id;$('formTitle').textContent='Editar compra';$('saveBtn').textContent='Salvar alterações';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+ }else if(b.dataset.deliver){
+  const now=new Date(),todayBR=String(now.getDate()).padStart(2,'0')+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+now.getFullYear();
+  const d=prompt('Informe a data efetiva da entrega (DD-MM-AAAA):',dateToBR(p.deliveryDate)||todayBR);if(d===null)return;
+  const converted=dateToISO(d);if(converted===null){alert('Data inválida. Use uma data real no formato DD-MM-AAAA.');return;}
+  p.deliveryDate=converted;p.status='Entregue';if(save(p.id))queueCloudSync(p.id);render();
+ }else if(b.dataset.delete&&confirm(`Excluir a compra “${p.product}” de ${p.store}? Ela será marcada como excluída e essa marcação será sincronizada entre os dispositivos.`)){
+  p.status='Excluído';p.deletedAt=new Date().toISOString();
+  if(save(p.id)){queueCloudSync(p.id);render();}
+ }
+});
+$('search').addEventListener('input',render);$('filterStatus').addEventListener('change',()=>{if(['Entregue','Devolvido'].includes($('filterStatus').value))$('showDelivered').checked=true;render();});$('filterReturn').addEventListener('change',render);$('showDelivered').addEventListener('change',render);
+$('backupBtn').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({app:'Minhas Compras Online',version:1,exportedAt:new Date().toISOString(),purchases},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Minhas_Compras_Online_Backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);
+});
+$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());
+function purchaseFingerprint(p){
+ return [p.store,p.order,p.product,p.purchaseDate].map(v=>String(v||'').trim().toLocaleLowerCase('pt-BR')).join('|');
+}
+function downloadSafetyBackup(){
+ const blob=new Blob([JSON.stringify({app:'Minhas Compras Online',version:1,exportedAt:new Date().toISOString(),purchases},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='Minhas_Compras_Online_Backup_Antes_Restauracao_'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('restoreFile').addEventListener('change',async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const data=JSON.parse(await f.text()),items=Array.isArray(data)?data:data.purchases;
+  if(!Array.isArray(items)||!items.every(p=>p&&typeof p==='object'&&typeof p.product==='string'&&typeof p.store==='string'))throw new Error('Formato');
+  const normalized=items.map(p=>({...p,id:p.id||id(),status:p.status||'Aguardando entrega',price:Number(p.price)||0,shipping:Number(p.shipping)||0,tax:Number(p.tax)||0}));
+  const choice=prompt(
+   `Arquivo válido: ${normalized.length} compra(s).\\n\\n`+
+   `Digite 1 para ADICIONAR sem duplicar os registros existentes.\\n`+
+   `Digite 2 para SUBSTITUIR todos os registros atuais.\\n`+
+   `Digite 0 ou Cancelar para não fazer nada.`
+  );
+  if(choice!=='1'&&choice!=='2')return;
+  if(choice==='2'&&!confirm(`ATENÇÃO: serão substituídos ${purchases.length} registro(s) atuais pelos ${normalized.length} do backup. Antes disso, será baixada uma cópia de segurança dos dados atuais. Deseja continuar?`))return;
+
+  // Cópia de segurança automática antes de qualquer alteração.
+  downloadSafetyBackup();
+
+  if(choice==='2'){
+   purchases=normalized;
+   if(!save())return;
+   render();
+   alert(`Restauração concluída. ${normalized.length} registro(s) importado(s). Uma cópia dos dados anteriores foi baixada automaticamente.`);
+   // Autorizar a etapa de sincronização somente após a restauração bem-sucedida.
+   backupRestoredThisSession=true;localStorage.setItem(RESTORE_LOCAL_KEY,'1');
+   setCloudStatus('Backup restaurado neste dispositivo. Confira os dados; a sincronização só começará quando você solicitar.','ok');
+  }else{
+   const ids=new Set(purchases.map(p=>String(p.id||'')));
+   const fingerprints=new Set(purchases.map(purchaseFingerprint));
+   let added=0,duplicates=0;
+   for(const p of normalized){
+    const fp=purchaseFingerprint(p);
+    if(ids.has(String(p.id))||fingerprints.has(fp)){duplicates++;continue;}
+    purchases.push(p);ids.add(String(p.id));fingerprints.add(fp);added++;
+   }
+   if(!save())return;
+   render();
+   alert(`Importação concluída.\\n\\nAdicionados: ${added}\\nDuplicados ignorados: ${duplicates}\\nTotal agora: ${purchases.length}\\n\\nUma cópia dos dados anteriores foi baixada automaticamente.`);
+   backupRestoredThisSession=true;localStorage.setItem(RESTORE_LOCAL_KEY,'1');
+   setCloudStatus('Backup restaurado neste dispositivo. Confira os dados; a sincronização só começará quando você solicitar.','ok');
+  }
+ }catch(err){
+  alert('Não foi possível restaurar este arquivo. Selecione um backup JSON válido do Minhas Compras Online.');
+ }finally{
+  e.target.value='';
+ }
+});
+
+function setCloudStatus(message,kind=''){
+ const el=$('cloudStatus');if(!el)return;el.textContent=message;el.className='cloudstatus'+(kind?' '+kind:'');
+}
+function setSignedIn(on){
+ $('authArea').classList.toggle('hidden',on);$('signedArea').classList.toggle('hidden',!on);
+}
+function dbToLocal(r){
+ const isDeleted=Boolean(r.deleted_at);
+ return {id:String(r.legacy_id||r.id),store:r.loja||'',order:r.numero_pedido||'',product:r.produto||'',purchaseDate:r.data_compra||'',price:Number(r.valor_produto)||0,shipping:Number(r.valor_frete)||0,tax:Number(r.valor_imposto)||0,invoice:r.nota_fiscal||'',deliveryDue:r.prazo_entrega||'',deliveryDate:r.data_entrega||'',returnDue:r.prazo_devolucao||'',status:isDeleted?'Excluído':(r.status||'Aguardando entrega'),notes:r.observacoes||'',deletedAt:r.deleted_at||''};
+}
+function localToDb(p){
+ const row={user_id:currentUser.id,legacy_id:String(p.id),loja:p.store||null,numero_pedido:p.order||null,data_compra:p.purchaseDate||null,valor_produto:Number(p.price)||0,prazo_devolucao:p.returnDue||null,data_entrega:p.deliveryDate||null,observacoes:p.notes||null,produto:p.product||null,valor_frete:Number(p.shipping)||0,valor_imposto:Number(p.tax)||0,nota_fiscal:p.invoice||null,prazo_entrega:p.deliveryDue||null,status:deleted(p)?'Excluído':(p.status||'Aguardando entrega')};
+ if(deleted(p))row.deleted_at=p.deletedAt||new Date().toISOString();
+ return row;
+}
+function fingerprint(p){return [p.store,p.order,p.product,p.purchaseDate].map(v=>String(v||'').trim().toLocaleLowerCase('pt-BR')).join('|');}
+async function getCloudRows(){const {data,error}=await supabaseClient.from('compras').select('*').eq('user_id',currentUser.id);if(error)throw error;return data||[];}
+async function uploadLocalRecord(p){
+ const {data,error}=await supabaseClient.from('compras').select('id,deleted_at').eq('user_id',currentUser.id).eq('legacy_id',String(p.id)).maybeSingle();
+ if(error)throw error;
+ if(data&&data.deleted_at&&!deleted(p))return false; // A exclusão na nuvem nunca é revertida por uma cópia local antiga.
+ const row=localToDb(p);
+ if(data){
+  const result=await supabaseClient.from('compras').update(row).eq('id',data.id).eq('user_id',currentUser.id);
+  if(result.error)throw result.error;
+ }else{
+  const result=await supabaseClient.from('compras').insert(row);
+  if(result.error)throw result.error;
+ }
+ return true;
+}
+async function deleteCloudRecord(id){
+ const p=purchases.find(x=>String(x.id)===String(id));
+ if(!p)return;
+ p.status='Excluído';p.deletedAt=p.deletedAt||new Date().toISOString();
+ if(save(p.id)&&cloudReady&&currentUser){
+  try{await uploadLocalRecord(p);}
+  catch(error){setCloudStatus('A exclusão foi marcada neste dispositivo, mas não chegou à nuvem. Mantenha este dispositivo conectado e tente sincronizar novamente: '+error.message,'bad');}
+ }
+}
+let syncTimer=null;const pendingCloudIds=new Set();
+function queueCloudSync(id){if(!cloudReady||!currentUser||!backupRestoredThisSession)return;if(id)pendingCloudIds.add(String(id));clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),1200);}
+async function syncNow(showMessage=true){
+ if(!cloudReady||!currentUser||!backupRestoredThisSession||cloudBusy)return;cloudBusy=true;
+ try{
+  setCloudStatus('Sincronizando compras e marcadores de exclusão...');
+  let remote=await getCloudRows();
+  let remoteByLegacy=new Map(remote.filter(r=>r.legacy_id).map(r=>[String(r.legacy_id),r]));
+  let uploaded=0,downloaded=0;
+
+  // Primeiro, publicar exclusões locais. Uma exclusão já registrada na nuvem é permanente.
+  for(const id of Array.from(pendingCloudIds)){
+   const local=purchases.find(p=>String(p.id)===id);
+   const cloud=remoteByLegacy.get(id);
+   if(local&&cloud&&cloud.deleted_at&&!deleted(local)){
+    const i=purchases.findIndex(p=>String(p.id)===id);
+    if(i>=0)purchases[i]=dbToLocal(cloud);
+   }else if(local){
+    const didUpload=await uploadLocalRecord(local);
+    if(didUpload)uploaded++;
+   }
+   pendingCloudIds.delete(id);
+  }
+
+  remote=await getCloudRows();
+  remoteByLegacy=new Map(remote.filter(r=>r.legacy_id).map(r=>[String(r.legacy_id),r]));
+
+  // Qualquer marcador de exclusão remoto prevalece sobre cópias locais antigas.
+  for(const r of remote){
+   if(!r.deleted_at)continue;
+   const rid=String(r.legacy_id||r.id);
+   const i=purchases.findIndex(p=>String(p.id)===rid);
+   if(i>=0)purchases[i]=dbToLocal(r);
+  }
+
+  // Enviar registros locais novos, sem ressuscitar IDs já excluídos na nuvem.
+  for(const p of purchases){
+   const cloud=remoteByLegacy.get(String(p.id));
+   if(cloud){
+    if(cloud.deleted_at&&!deleted(p)){
+     const i=purchases.findIndex(x=>String(x.id)===String(p.id));
+     if(i>=0)purchases[i]=dbToLocal(cloud);
+    }
+    continue;
+   }
+   if(deleted(p)){
+    await uploadLocalRecord(p);uploaded++;continue;
+   }
+   const fp=fingerprint(p);
+   const duplicate=remote.some(r=>!r.deleted_at&&fingerprint(dbToLocal(r))===fp);
+   if(duplicate)continue;
+   await uploadLocalRecord(p);uploaded++;
+  }
+
+  // Atualizar os dados locais a partir da nuvem para IDs existentes; nunca importar tombstones como compras ativas.
+  const refreshed=await getCloudRows();
+  const localIndex=new Map(purchases.map((p,i)=>[String(p.id),i]));
+  for(const r of refreshed){
+   const lp=dbToLocal(r),rid=String(lp.id);
+   if(localIndex.has(rid)){
+    purchases[localIndex.get(rid)]=lp;
+    continue;
+   }
+   if(deleted(lp)){
+    purchases.push(lp);localIndex.set(rid,purchases.length-1);continue;
+   }
+   if(purchases.some(p=>!deleted(p)&&fingerprint(p)===fingerprint(lp)))continue;
+   purchases.push(lp);localIndex.set(rid,purchases.length-1);downloaded++;
+  }
+  localStorage.setItem(KEY,JSON.stringify(purchases));render();
+  setCloudStatus('Sincronização concluída. '+uploaded+' registro(s)/marcador(es) enviados e '+downloaded+' compra(s) recebida(s). Exclusões protegidas.','ok');
+ }catch(e){
+  setCloudStatus('Não foi possível concluir a sincronização: '+(e.message||'verifique a conexão e as permissões RLS')+'. Seus dados locais foram mantidos.','bad');
+ }finally{cloudBusy=false;}
+}
+async function login(){
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||!password){setCloudStatus('Informe o e-mail e a senha da conta cadastrada.','bad');return;}
+ $('loginBtn').disabled=true;setCloudStatus('Verificando acesso...');
+ try{
+  if(!window.supabase||!window.supabase.createClient)throw new Error('A biblioteca de conexão não foi carregada. Verifique sua internet e recarregue a página.');
+  if(!supabaseClient)supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});if(error)throw error;
+  currentUser=data.user;setSignedIn(true);cloudReady=true;$('authPassword').value='';
+  if(backupRestoredThisSession)setCloudStatus('Acesso confirmado. Backup restaurado neste dispositivo. A sincronização aguarda sua autorização.','ok');
+  else setCloudStatus('Acesso confirmado. Sincronização pausada por segurança. Restaure primeiro o backup correto neste dispositivo.','ok');
+ }catch(e){cloudReady=false;currentUser=null;setSignedIn(false);setCloudStatus('Não foi possível entrar: '+(e.message||'verifique e-mail e senha')+'. Os dados locais permanecem intactos.','bad');}
+ finally{$('loginBtn').disabled=false;}
+}
+async function initialSync(){
+ try{
+  const remote=await getCloudRows();
+  const activeRemote=remote.filter(r=>!r.deleted_at);
+  if(activeRemote.length===0&&purchases.some(p=>!deleted(p))){
+   const ok=confirm('A nuvem ainda não possui compras. Foram encontrados '+purchases.length+' registro(s) neste navegador. Deseja enviar uma cópia desses registros para sua conta Supabase? Os dados locais não serão apagados.');
+   if(!ok){cloudReady=false;setCloudStatus('Conectado, mas sincronização inicial pausada. Seus dados continuam somente neste navegador até você clicar em “Sincronizar agora”.');return;}
+  }else if(remote.length>0&&purchases.length>0){
+   // Sem carimbo de data/hora por registro, não é seguro presumir qual cópia é mais recente.
+   // Se houver divergências para o mesmo legacy_id, o usuário escolhe qual conjunto preservar.
+   const remoteByLegacy=new Map(remote.filter(r=>r.legacy_id).map(r=>[String(r.legacy_id),r]));
+   const conflicts=purchases.filter(p=>{
+    const r=remoteByLegacy.get(String(p.id));
+    if(!r||deleted(p)||r.deleted_at)return false;
+    const cloud= dbToLocal(r);
+    return fields.some(k=>String(p[k]??'')!==String(cloud[k]??''));
+   });
+   if(conflicts.length){
+    const keepLocal=confirm('Foram encontradas '+conflicts.length+' compra(s) com diferenças entre este dispositivo e a nuvem.\n\nOK: preservar os dados deste dispositivo e enviá-los à nuvem.\nCancelar: preservar os dados que já estão na nuvem e atualizar este dispositivo.\n\nNenhum registro será apagado.');
+    if(keepLocal){
+     for(const p of conflicts) await uploadLocalRecord(p);
+    }
+   }
+  }
+  await syncNow(true);
+ }catch(e){cloudReady=false;setCloudStatus('A conta foi autenticada, mas não foi possível acessar a tabela. Verifique as permissões RLS. Dados locais preservados. '+(e.message||''),'bad');}
+}
+async function signout(){if(supabaseClient)await supabaseClient.auth.signOut();currentUser=null;cloudReady=false;setSignedIn(false);setCloudStatus('Sessão encerrada. Os dados locais e a confirmação de backup deste dispositivo foram preservados.');}
+async function restoreSession(){try{if(!window.supabase||!window.supabase.createClient)return;supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(data.session){currentUser=data.session.user;setSignedIn(true);cloudReady=true;if(backupRestoredThisSession)setCloudStatus('Sessão recuperada. Backup restaurado neste dispositivo. A sincronização aguarda sua autorização.','ok');else setCloudStatus('Sessão recuperada. Sincronização pausada por segurança. Restaure primeiro o backup correto neste dispositivo.','ok');}}catch(e){setCloudStatus('Não foi possível recuperar a sessão. Você ainda pode entrar novamente. '+(e.message||''),'bad');}}
+$('loginBtn').addEventListener('click',login);
+$('authPassword').addEventListener('keydown',e=>{if(e.key==='Enter')login();});
+$('authEmail').addEventListener('keydown',e=>{if(e.key==='Enter')$('authPassword').focus();});
+$('syncBtn').addEventListener('click',async()=>{
+ if(!currentUser){setCloudStatus('Entre na sua conta antes de sincronizar.','bad');return;}
+ if(!backupRestoredThisSession){setCloudStatus('Sincronização bloqueada por segurança. Primeiro restaure o backup correto do desktop nesta versão.','bad');return;}
+ await initialSync();
+});
+$('signoutBtn').addEventListener('click',signout);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&cloudReady&&backupRestoredThisSession)syncNow(false);});
+window.addEventListener('focus',()=>{if(cloudReady&&backupRestoredThisSession)syncNow(false);});
+load();render();
+restoreSession();
+
+})();
+</script>
+</body>
+</html>
